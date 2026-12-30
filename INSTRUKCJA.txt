@@ -1,0 +1,17 @@
+PARKING MYŚLI — DARMOWA WERSJA PWA
+
+W paczce są pliki aplikacji:
+- index.html — cała aplikacja
+- manifest.json — ustawienia instalacji
+- sw.js — pamięć podręczna/offline
+- icon.svg — ikona
+
+Aplikacja zapisuje myśli lokalnie w przeglądarce (localStorage). Nie ma konta, serwera danych ani abonamentu.
+
+Aby używać jej jako aplikacji na iPhonie:
+1. Opublikuj te pliki na darmowym hostingu statycznym obsługującym HTTPS (np. GitHub Pages).
+2. Otwórz opublikowany adres w Safari.
+3. Naciśnij Udostępnij → Dodaj do ekranu początkowego.
+4. Uruchom ikonę Parking Myśli.
+
+Uwaga: PWA wymaga jednorazowego hostingu HTTPS. Darmowy plan hostingu może mieć własne limity/warunki. Dane przechowywane są lokalnie na urządzeniu i nie synchronizują się automatycznie między urządzeniami. Nie usuwaj danych Safari dla tej witryny, jeśli chcesz zachować zapisane myśli.
