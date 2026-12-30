@@ -2,16 +2,9 @@
   "name": "Parking Myśli",
   "short_name": "Parking Myśli",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#090909",
-  "lang": "pl",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#f4eddf",
+  "theme_color": "#f4eddf",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

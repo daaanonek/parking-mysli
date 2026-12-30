@@ -3,60 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#f3ead8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Parking Myśli">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Parking Myśli</title>
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#171717;--muted:#858585;--line:#777;--white:#f2f2ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-main{max-width:760px;margin:auto;padding:20px 0 42px}.eyebrow{font-size:11px;letter-spacing:2.4px;color:#929292;font-weight:800}.top{display:flex;justify-content:space-between;align-items:center}.hero{font-size:36px;line-height:1.04;letter-spacing:-1.5px;margin:18px 0 10px;font-weight:800}.sub{color:#999;font-size:13px}.section{display:flex;justify-content:space-between;align-items:center;margin:30px 0 13px;font-size:12px;letter-spacing:1.6px;font-weight:800}.count{font:11px ui-monospace,monospace;color:#888}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.space{position:relative;min-height:155px;border-radius:17px;background:#dededb;color:#111;padding:14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #fff;animation:arrive .5s cubic-bezier(.2,.8,.2,1) both}.space:before,.space:after{content:"";position:absolute;top:10px;bottom:10px;width:2px;background:#aaa;opacity:.7}.space:before{left:6px}.space:after{right:6px}.carrow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.car{font-size:28px;line-height:1}.number{font:10px ui-monospace,monospace;font-weight:800}.thought{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere;position:relative;z-index:1;text-align:center;padding:8px 0}.foot{font:8px ui-monospace,monospace;letter-spacing:.7px;color:#555;font-weight:900;position:relative;z-index:1}.empty{border:1px dashed #393939;border-radius:18px;text-align:center;padding:36px 20px;color:#aaa}.empty .big{font-size:36px;margin-bottom:12px}.empty strong{display:block;color:#eee;margin-bottom:7px}.panel{background:var(--panel);border:1px solid #252525;border-radius:18px;padding:15px;margin-top:24px}.label{font-size:11px;letter-spacing:1.6px;font-weight:800;color:#aaa;margin-bottom:12px}textarea{width:100%;resize:vertical;min-height:72px;background:#252525;border:1px solid #343434;border-radius:12px;color:#fff;padding:13px;font:inherit;outline:none}textarea:focus{border-color:#aaa}.primary{border:0;border-radius:12px;background:#f0f0ed;color:#111;padding:14px 16px;font-weight:800;font-size:14px;width:100%;margin-top:10px}.yard{margin-top:16px;background:#191919;border:1px solid #292929;border-radius:14px;padding:15px;color:#eee;width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:700}.yard small{color:#999;font-weight:500}.yardlist{display:none;margin-top:12px}.yarditem{background:#191919;border-radius:12px;padding:13px;margin:8px 0;display:flex;gap:10px;align-items:center}.yarditem .txt{flex:1;font-size:14px;overflow-wrap:anywhere}.restore,.tow{border:1px solid #555;background:transparent;color:#fff;border-radius:9px;padding:8px 10px;font-size:12px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:5}.sheet{background:#171717;border-radius:22px 22px 0 0;padding:24px 20px calc(25px + env(safe-area-inset-bottom));width:100%;max-height:80vh;overflow:auto}.sheet h2{font-size:25px;line-height:1.2}.sheet .date{color:#888;font-size:12px}.sheet button{width:100%;margin-top:12px}.secondary{background:transparent;color:#ddd;border:1px solid #444;border-radius:12px;padding:13px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:11px 16px;border-radius:20px;font-size:13px;font-weight:700;display:none;z-index:9;white-space:nowrap}@keyframes arrive{from{transform:translateY(-28px) scale(.92);opacity:0}to{transform:none;opacity:1}}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{font-size:44px}}
+:root{color-scheme:light;--bg:#f4eddf;--panel:#fffaf0;--card:#e8dcc5;--ink:#463c30;--muted:#8b7d6a;--line:#c8b99f;--accent:#8d7050;--soft:#efe5d3;--shadow:0 8px 24px #59462a12}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#211f1b;--panel:#2d2923;--card:#39332a;--ink:#f2e8d7;--muted:#b3a58f;--line:#6d604d;--accent:#d2b58a;--soft:#342f27;--shadow:0 8px 24px #0004}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);transition:background .25s,color .25s}
+main{max-width:760px;margin:auto;padding:20px 0 42px}.top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--muted);font-weight:850}.theme{border:1px solid var(--line);background:var(--panel);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:18px}
+.hero{font-size:36px;line-height:1.04;letter-spacing:-1.5px;margin:18px 0 10px;font-weight:800}.sub{color:var(--muted);font-size:13px}.section{display:flex;justify-content:space-between;align-items:center;margin:30px 0 13px;font-size:11px;letter-spacing:1.6px;font-weight:850}.count{font:10px ui-monospace,monospace;color:var(--muted)}
+.lot{border:1px solid var(--line);border-radius:18px;padding:13px;background:var(--soft);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.space{position:relative;min-height:145px;border:0;border-radius:10px;background:transparent;padding:9px 5px 8px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;animation:parkIn .75s cubic-bezier(.16,.84,.25,1) both}
+.space:before{content:"";position:absolute;inset:3px;border:1px dashed var(--line);border-radius:7px;opacity:.85}
+.space>*{position:relative;z-index:1}.slotno{align-self:flex-start;font:10px ui-monospace,monospace;color:var(--muted);padding-left:6px}
+.car{width:88px;height:54px;position:relative;display:block;filter:drop-shadow(0 5px 3px #0002)}
+.car svg{width:100%;height:100%;overflow:visible}.car-body{fill:var(--car,#a77b55)}.car-glass{fill:#f4e8d4;opacity:.9}.wheel{fill:#39332b}.lamp{fill:#f5dca0}
+.thought{font-size:12px;line-height:1.25;font-weight:700;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-align:center;padding:0 5px}
+.slotfoot{font:8px ui-monospace,monospace;letter-spacing:.7px;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:14px;text-align:center;padding:34px 18px;color:var(--muted);grid-column:1/-1}.empty strong{display:block;color:var(--ink);margin:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:22px;box-shadow:var(--shadow)}.label{font-size:10px;letter-spacing:1.6px;font-weight:850;color:var(--muted);margin-bottom:12px}
+textarea{width:100%;resize:vertical;min-height:76px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px;font:inherit;outline:none}textarea:focus{border-color:var(--accent)}
+button{font-family:inherit;cursor:pointer}.primary{border:0;border-radius:12px;background:var(--accent);color:#fffaf0;padding:14px 16px;font-weight:800;font-size:14px;width:100%;margin-top:10px}
+.yard{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--ink);width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:750}.yard small{color:var(--muted);font-weight:500}.yardlist{display:none;margin-top:12px}
+.yarditem{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center}.yarditem .txt{flex:1;font-size:13px;overflow-wrap:anywhere}.yarditem .mini{width:48px;flex:none}
+.restore,.delete,.secondary{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:8px 10px;font-size:11px}.delete{border-color:#b47c68;color:#a35f4c}
+.modal{position:fixed;inset:0;background:#17130f99;display:none;align-items:flex-end;z-index:5}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:24px 20px calc(25px + env(safe-area-inset-bottom));width:100%;max-height:80vh;overflow:auto}.sheet h2{font-size:24px;line-height:1.2}.sheet .date{color:var(--muted);font-size:12px}.sheet button{width:100%;margin-top:12px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:20px;font-size:13px;font-weight:700;display:none;z-index:9;white-space:nowrap}
+@keyframes parkIn{0%{transform:translateY(-85px) translateX(24px) rotate(9deg) scale(.8);opacity:0}65%{transform:translateY(5px) translateX(-2px) rotate(-1deg);opacity:1}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.space{animation:none}}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{font-size:44px}}
 </style>
 </head>
 <body><main>
-<div class="top"><div class="eyebrow">PARKING MYŚLI</div><div style="color:#aaa">☾</div></div>
-<h1 class="hero">Zrób miejsce<br>w głowie.</h1>
-<div class="sub" id="summary">Twoja spokojna głowa</div>
+<header class="top"><div class="eyebrow">PARKING MYŚLI</div><button class="theme" id="themeBtn" aria-label="Przełącz tryb">☾</button></header>
+<h1 class="hero">Zrób miejsce<br>w głowie.</h1><div class="sub" id="summary">Twoja spokojna głowa</div>
 <div class="section"><span>PARKING</span><span class="count" id="count">MIEJSCA ZAJĘTE: 0</span></div>
-<div id="parking" class="grid"></div>
-<section class="panel">
-<div class="label">NOWA MYŚL</div>
-<textarea id="thoughtInput" maxlength="500" placeholder="Co chodzi Ci po głowie?"></textarea>
-<button class="primary" id="parkBtn">↗　Zaparkuj myśl</button>
-</section>
-<button class="yard" id="yardToggle"><span>♧　Plac odholowanych</span><span><b id="towedCount">0</b>　›</span></button>
-<div class="yardlist" id="yardList"></div>
-<p style="text-align:center;color:#555;font-size:11px;margin-top:26px">Twoje myśli są zapisane na tym urządzeniu.</p>
+<div class="lot"><div id="parking" class="grid"></div></div>
+<section class="panel"><div class="label">NOWA MYŚL</div><textarea id="thoughtInput" maxlength="500" placeholder="Co chodzi Ci po głowie?"></textarea><button class="primary" id="parkBtn">↗　Zaparkuj myśl</button></section>
+<button class="yard" id="yardToggle"><span>↗　Plac odholowanych</span><span><b id="towedCount">0</b>　⌄</span></button><div class="yardlist" id="yardList"></div>
+<p style="text-align:center;color:var(--muted);font-size:11px;margin-top:26px">Twoje myśli są zapisane na tym urządzeniu.</p>
 </main>
-<div class="modal" id="modal"><div class="sheet"><div class="eyebrow">ZAPARKOWANA MYŚL</div><h2 id="modalText"></h2><div class="date" id="modalDate"></div><button class="primary" id="towBtn">♧　Odholuj tę myśl</button><button class="secondary" id="closeBtn">Zamknij</button></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="sheet"><div class="eyebrow">ZAPARKOWANA MYŚL</div><h2 id="modalText"></h2><div class="date" id="modalDate"></div><button class="primary" id="towBtn">↗　Odholuj tę myśl</button><button class="secondary" id="closeBtn">Zamknij</button></div></div><div class="toast" id="toast"></div>
 <script>
-const KEY='parking-mysli-v1';let thoughts=[];let selected=null;
+const KEY='parking-mysli-v1';let thoughts=[],selected=null;
 try{thoughts=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){thoughts=[]}
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(thoughts));render()}
 function date(d){return new Date(d).toLocaleString('pl-PL',{dateStyle:'medium',timeStyle:'short'})}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
+function carSVG(color){return `<span class="car" style="--car:${color}"><svg viewBox="0 0 100 60" aria-hidden="true"><path class="car-body" d="M13 38 18 27Q20 23 27 22L36 10Q39 6 46 6H65Q72 6 76 13L84 25Q91 27 93 34L95 43Q95 48 89 48H11Q6 48 7 42L8 37Z"/><path class="car-glass" d="M39 12H63Q68 12 71 18L76 25H31L37 15Q38 12 39 12Z"/><circle class="wheel" cx="25" cy="46" r="8"/><circle class="wheel" cx="77" cy="46" r="8"/><rect class="lamp" x="86" y="32" width="6" height="5" rx="2"/></svg></span>`}
+const colors=['#b98562','#7f927c','#8b9ca4','#c19b58','#9a8292','#9b7867'];
 function render(){
  const parked=thoughts.filter(x=>!x.towed),towed=thoughts.filter(x=>x.towed);
  $('summary').textContent=`${parked.length} zaparkowanych · Twoja spokojna głowa`;
  $('count').textContent=`MIEJSCA ZAJĘTE: ${parked.length}`;$('towedCount').textContent=towed.length;
- $('parking').innerHTML=parked.length?parked.map((x,i)=>`<button class="space" data-id="${x.id}" aria-label="Otwórz myśl ${i+1}"><div class="carrow"><span class="number">${String(i+1).padStart(2,'0')}</span><span class="car">🚘</span></div><div class="thought">${escapeHTML(x.text)}</div><div class="foot">ZAPARKOWANO　···</div></button>`).join(''):`<div class="empty" style="grid-column:1/-1"><div class="big">🚗</div><strong>Parking jest pusty</strong>Dodaj pierwszą myśl. Samochód znajdzie dla niej miejsce.</div>`;
+ $('parking').innerHTML=parked.length?parked.map((x,i)=>`<button class="space" style="animation-delay:${Math.min(i*.07,.35)}s" data-id="${x.id}" aria-label="Otwórz myśl ${i+1}"><span class="slotno">${String(i+1).padStart(2,'0')}</span>${carSVG(colors[i%colors.length])}<span class="thought">${escapeHTML(x.text)}</span><span class="slotfoot">ZAPARKOWANO</span></button>`).join(''):`<div class="empty"><div style="font-size:30px">⌑</div><strong>Parking jest pusty</strong>Dodaj pierwszą myśl.<br>Samochód znajdzie dla niej miejsce.</div>`;
  $('parking').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openThought(b.dataset.id));
- $('yardList').innerHTML=towed.length?towed.map(x=>`<div class="yarditem"><span>🚘</span><span class="txt">${escapeHTML(x.text)}</span><button class="restore" data-restore="${x.id}">Przywróć</button></div>`).join(''):'<div class="empty">Plac jest pusty. Odholowane myśli pojawią się tutaj.</div>';
+ $('yardList').innerHTML=towed.length?towed.map((x,i)=>`<div class="yarditem">${carSVG(colors[i%colors.length])}<span class="txt">${escapeHTML(x.text)}</span><button class="restore" data-restore="${x.id}">Przywróć</button><button class="delete" data-delete="${x.id}" aria-label="Usuń trwale">Usuń</button></div>`).join(''):'<div class="empty">Plac jest pusty. Odholowane myśli pojawią się tutaj.</div>';
  $('yardList').querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{let x=thoughts.find(t=>t.id===b.dataset.restore);x.towed=false;x.towedAt=null;save();toast('Myśl wróciła na parking')});
+ $('yardList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(!confirm('Usunąć tę myśl na zawsze?'))return;thoughts=thoughts.filter(t=>t.id!==b.dataset.delete);save();toast('Myśl została usunięta')});
 }
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('parkBtn').onclick=()=>{let text=$('thoughtInput').value.trim();if(!text)return toast('Wpisz najpierw swoją myśl');thoughts.unshift({id:crypto.randomUUID(),text,createdAt:new Date().toISOString(),towed:false});$('thoughtInput').value='';save();toast('Myśl zaparkowana 🚗')};
 function openThought(id){selected=thoughts.find(x=>x.id===id);$('modalText').textContent=selected.text;$('modalDate').textContent='Zaparkowano: '+date(selected.createdAt);$('modal').style.display='flex'}
-$('closeBtn').onclick=()=>$('modal').style.display='none';
-$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').style.display='none'};
+$('closeBtn').onclick=()=>$('modal').style.display='none';$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').style.display='none'};
 $('towBtn').onclick=()=>{if(!selected)return;selected.towed=true;selected.towedAt=new Date().toISOString();$('modal').style.display='none';save();toast('Myśl odholowana')};
 $('yardToggle').onclick=()=>{$('yardList').style.display=$('yardList').style.display==='block'?'none':'block'};
-render();
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('parking-mysli-theme',t);$('themeBtn').textContent=t==='dark'?'☀':'☾';document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#211f1b':'#f4eddf'}
+$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+setTheme(localStorage.getItem('parking-mysli-theme')||'light');render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
